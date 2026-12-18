@@ -52,12 +52,22 @@ public class Main {
     private static void showWelcomeScreen() {
         ConsoleUtil.clearScreen();
         // Simple ASCII art logo
-        String logo =         
-        "========================================\n" +
-        "       SOSYNC EMERGENCY RESPONSE         \n" +
-        "========================================\n" +
-        "       SMART EMERGENCY SYSTEM            \n" +
-        "========================================\n";
+String logo =
+        "\n" +
+        "  ███████╗ ██████╗ ███████╗██╗   ██╗███╗   ██╗ ██████╗\n" +
+        "  ██╔════╝██╔═══██╗██╔════╝╚██╗ ██╔╝████╗  ██║██╔════╝\n" +
+        "  ███████╗██║   ██║███████╗ ╚████╔╝ ██╔██╗ ██║██║     \n" +
+        "  ╚════██║██║   ██║╚════██║  ╚██╔╝  ██║╚██╗██║██║     \n" +
+        "  ███████║╚██████╔╝███████║   ██║   ██║ ╚████║╚██████╗\n" +
+        "  ╚══════╝ ╚═════╝ ╚══════╝   ╚═╝   ╚═╝  ╚═══╝ ╚═════╝\n" +
+        "\n" +
+        "       ╔══════════════════════════════════════╗\n" +
+        "       ║       SMART EMERGENCY SYSTEM         ║\n" +
+        "       ║                                      ║\n" +
+        "       ║    EMERGENCY RESPONSE & MANAGEMENT   ║\n" +
+        "       ╚══════════════════════════════════════╝\n" +
+        "\n" +
+        "       >>> YOUR SAFETY. OUR PRIORITY. <<<\n";
         ConsoleUtil.printColored(logo, ConsoleUtil.BRIGHT_CYAN);
         ConsoleUtil.printColored("Smart Emergency Response System\n", ConsoleUtil.BRIGHT_GREEN);
         ConsoleUtil.printColored("\n", ConsoleUtil.RESET);
@@ -76,6 +86,8 @@ public class Main {
             long critical = emergencyDAO.getAllEmergencies().stream().filter(e -> e.getPriority() == 1).count();
             int hospitals = hospitalDAO.getAllHospitals().size();
             int units = unitDAO.getAllUnits().size();
+            
+            // : refernce operator 
             long availableUnits = unitDAO.getAllUnits().stream().filter(ResponseUnit::isAvailable).count();
 
             ConsoleUtil.printColored("=== Dashboard ===\n", ConsoleUtil.BRIGHT_BLUE);
@@ -193,21 +205,39 @@ public class Main {
         int id = readInt("Enter Emergency ID: ");
         String newStatus = readLine("Enter new status: ");
         if ("Resolved".equalsIgnoreCase(newStatus)) {
-            try {
-                emergencyDAO.resolveEmergency(id);
-                System.out.println("Emergency resolved and related updates committed.");
-            } catch (EmergencyNotFoundException e) {
-                System.err.println("Error: " + e.getMessage());
-            }                                                                                                                                                                                                                                                                                                                                                                                                                                               
-        } else {
-            emergencyDAO.updateEmergencyStatus(id, newStatus);
-            System.out.println("Status updated.");
+    try {
+        // Resolve emergency in database
+        emergencyDAO.resolveEmergency(id);
+
+        // Find the assigned unit
+        Integer unitId = assignmentMap.get(id);
+
+        if (unitId != null) {
+            ResponseUnit unit = unitDAO.getById(unitId);
+
+            if (unit != null) {
+                // Make the unit available again
+                unit.setAvailable(true);
+
+                // Update availability in database
+                unitDAO.updateResponseUnit(unit);
+            }
+
+            // Remove completed assignment
+            assignmentMap.remove(id);
         }
+
+        System.out.println("Emergency resolved successfully.");
+        System.out.println("Assigned response unit is now available.");
+
+    } catch (EmergencyNotFoundException e) {
+        System.err.println("Error: " + e.getMessage());
     }
-
-
-
-
+} else {
+    emergencyDAO.updateEmergencyStatus(id, newStatus);
+    System.out.println("Status updated.");
+}
+    }
 
 
     private static void deleteEmergency() throws SQLException {
@@ -249,16 +279,59 @@ public class Main {
         printList(list);
     }
 
-    private static void assignUnit() throws SQLException {
-        int emergencyId = readInt("Emergency ID: ");
-        int unitId = readInt("Response Unit ID: ");
-        // Simple assignment logic – just store in a map and start a notifier thread.
+private static void assignUnit() throws SQLException {
+    int emergencyId = readInt("Emergency ID: ");
+    int unitId = readInt("Response Unit ID: ");
+
+    try {
+        // Check whether emergency exists
+        Emergency emergency = emergencyDAO.getEmergencyById(emergencyId);
+
+        // Check whether response unit exists
+        ResponseUnit unit = unitDAO.getById(unitId);
+
+        if (unit == null) {
+            System.out.println("Response unit not found.");
+            return;
+        }
+
+        // Check whether unit is available
+        if (!unit.isAvailable()) {
+            System.out.println("This response unit is currently unavailable.");
+            return;
+        }
+
+        // Check whether emergency is already resolved
+        if ("Resolved".equalsIgnoreCase(emergency.getStatus())) {
+            System.out.println("Cannot assign a unit to a resolved emergency.");
+            return;
+        }
+
+        // Mark unit as unavailable
+        unit.setAvailable(false);
+
+        // Update availability in database
+        unitDAO.updateResponseUnit(unit);
+
+        // Store assignment in map
         assignmentMap.put(emergencyId, unitId);
-        Thread notifier = new Thread(new EmergencyNotifier(emergencyId, unitId));
+
+        // Start notifier thread
+        Thread notifier = new Thread(
+                new EmergencyNotifier(emergencyId, unitId)
+        );
+
         notifier.setName("Notifier-E" + emergencyId);
         notifier.start();
-        System.out.println("Unit " + unitId + " assigned to emergency " + emergencyId + ". Notifier started.");
+
+        System.out.println("Unit " + unit.getName()
+                + " assigned successfully to Emergency " + emergencyId + ".");
+        System.out.println("Unit availability changed to: Unavailable");
+
+    } catch (EmergencyNotFoundException e) {
+        System.out.println("Error: " + e.getMessage());
     }
+}
 
     private static void updateUnitAvailability() throws SQLException {
         int id = readInt("Unit ID: ");
@@ -375,4 +448,5 @@ public class Main {
             ConsoleUtil.printColored(row + "\n", colour);
         }
     }
+
 }

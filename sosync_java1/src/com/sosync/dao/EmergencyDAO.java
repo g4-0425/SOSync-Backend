@@ -1,5 +1,4 @@
 package com.sosync.dao;
-
 import com.sosync.model.Emergency;
 import com.sosync.util.DBConnection;
 import com.sosync.exception.EmergencyNotFoundException;
@@ -12,6 +11,9 @@ import java.util.List;
  * Data Access Object for Emergency entity.
  * Demonstrates JDBC CRUD, try‑with‑resources, PreparedStatement, and mapping.
  */
+//DAO = Data Access Object.
+//It is a design pattern in Java that separates database operations (INSERT, UPDATE, DELETE, SELECT) from the main application logic.
+
 public class EmergencyDAO {
     private static final String INSERT_SQL = "INSERT INTO emergencies (type, description, priority, status, location, reported_at) VALUES (?,?,?,?,?,?)";
     private static final String SELECT_ALL_SQL = "SELECT * FROM emergencies";

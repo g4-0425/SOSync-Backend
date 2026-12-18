@@ -1,0 +1,318 @@
+SOSYNC JAVA BACKEND - VIVA DEMO INPUT SHEET
+===========================================
+
+PURPOSE
+-------
+Copy the values below when the viva asks you to run a menu option.
+This sheet includes menu options 1-18.
+
+IMPORTANT BEFORE YOU START
+--------------------------
+1. Run the project and follow the prompts shown by YOUR console.
+2. Enter a value only when the program asks for that field. The exact prompt
+   wording/order can differ depending on your Main.java implementation.
+3. Emergency, response-unit and hospital IDs may be generated automatically.
+   Do NOT assume an ID. After adding a record, use the ID printed by the
+   program. If no ID is printed, choose the record from the List option or
+   check the MySQL table.
+4. These are demonstration records, not real emergency reports. Do not call
+   emergency services or present them as actual incidents.
+5. If a field is not requested by your program, skip it. Do not type all the
+   lines blindly into a menu that asks for fewer fields.
+
+PROJECT RUN
+-----------
+From the project folder, if your project has the batch file:
+    .\sos.bat
+
+If you are running through the Java command configured for your project,
+use the command your teacher has already tested. Main class:
+    com.sosync.app.Main
+
+DATABASE
+--------
+Database name: sosync_java
+JDBC URL: jdbc:mysql://localhost:3306/sosync_java
+Database username previously configured: root
+Use your own configured password; do not paste a password into this sheet.
+
+
+A. EMERGENCY MANAGEMENT
+=======================
+
+OPTION 1 - REGISTER A NEW EMERGENCY
+-----------------------------------
+Use these sample values when the matching prompts appear:
+
+Reporter name:        Demo Reporter
+Emergency type:       Medical
+Priority:             1
+Location:             Sector 12, Chandigarh
+Description:          Demo medical emergency for viva testing
+Status (if prompted): Pending
+
+Second sample (if you want another record):
+Reporter name:        Demo Reporter 2
+Emergency type:       Fire
+Priority:             2
+Location:             Sector 17, Chandigarh
+Description:          Demo fire incident for viva testing
+Status (if prompted): Pending
+
+NOTE: If priority uses words instead of numbers, follow the choices printed
+by your application. In the Emergency model shown in the project, lower
+priority numbers represent higher priority.
+
+OPTION 2 - DISPLAY ALL EMERGENCIES
+----------------------------------
+Menu choice:
+    2
+No extra input should normally be needed.
+Expected action: displays the emergency records saved in MySQL.
+
+OPTION 3 - SEARCH EMERGENCY BY ID
+---------------------------------
+Menu choice:
+    3
+Emergency ID:
+    <enter the ID printed when you registered the emergency>
+
+Do not type the words between angle brackets. Replace them with the actual
+ID displayed by your program. If you do not know the ID, run option 2 first.
+
+OPTION 4 - SEARCH EMERGENCIES BY TYPE
+-------------------------------------
+Menu choice:
+    4
+Emergency type:
+    Medical
+
+You can run it again with:
+    Fire
+
+OPTION 5 - UPDATE EMERGENCY DETAILS
+-----------------------------------
+Menu choice:
+    5
+Emergency ID:
+    <enter an existing emergency ID>
+
+For the updated values, use the fields your program asks for. Suggested
+replacement values:
+Emergency type:       Medical
+Description:          Updated demo emergency details for viva
+Priority:             2
+Location:             Sector 22, Chandigarh
+
+Do not enter an ID that does not exist. Use the ID from option 2.
+
+OPTION 6 - UPDATE EMERGENCY STATUS
+----------------------------------
+Menu choice:
+    6
+Emergency ID:
+    <enter an existing emergency ID>
+New status:
+    In Progress
+
+Other possible demonstration status, only if accepted by your program:
+    Resolved
+
+Use the exact status spelling/capitalization accepted by your application.
+
+OPTION 7 - DELETE AN EMERGENCY
+------------------------------
+Menu choice:
+    7
+Emergency ID:
+    <enter an existing emergency ID>
+
+For a safe viva demonstration, delete the second demo record you created,
+not a record you need for another test. Confirm deletion only if the program
+asks and you intend to delete it.
+
+OPTION 8 - FILTER EMERGENCIES BY PRIORITY RANGE
+-----------------------------------------------
+Menu choice:
+    8
+Minimum priority:
+    1
+Maximum priority:
+    3
+
+If your program asks for the range in the opposite order, enter 1 first
+and 3 second as the lower and upper bounds. Lower number means higher
+priority in the Emergency comparison shown in the project.
+
+OPTION 9 - DISPLAY CRITICAL EMERGENCIES FIRST
+---------------------------------------------
+Menu choice:
+    9
+No extra input should normally be needed.
+Expected action: displays emergencies ordered with the highest-priority
+(critical) emergencies first.
+
+
+B. RESPONSE-UNIT MANAGEMENT
+===========================
+
+The exact ResponseUnit input fields were not visible in the available
+project screenshots. Use the following sample values for the matching
+prompts only. If your console asks for different fields, follow its prompt.
+
+OPTION 10 - ADD A RESPONSE UNIT
+-------------------------------
+Menu choice:
+    10
+Suggested sample values:
+Unit name/number (if prompted):  Ambulance-101
+Unit type (if prompted):         Ambulance
+Location (if prompted):          Sector 12, Chandigarh
+Availability/status (if prompted): Available
+
+Alternative unit:
+Unit name/number:                 Fire-201
+Unit type:                        Fire Brigade
+Location:                         Sector 17, Chandigarh
+Availability/status:               Available
+
+OPTION 11 - LIST RESPONSE UNITS
+-------------------------------
+Menu choice:
+    11
+No extra input should normally be needed.
+Expected action: displays the response units stored in the database.
+
+OPTION 12 - ASSIGN A RESPONSE UNIT
+----------------------------------
+Menu choice:
+    12
+Emergency ID:
+    <enter an existing emergency ID>
+Response-unit ID:
+    <enter an existing available unit ID>
+
+Use the IDs printed by options 1 and 10, or shown by options 2 and 11.
+Do not guess the IDs. If the application asks for a unit number/name rather
+than an ID, enter:
+    Ambulance-101
+
+OPTION 13 - UPDATE RESPONSE-UNIT AVAILABILITY
+---------------------------------------------
+Menu choice:
+    13
+Response-unit ID:
+    <enter an existing response-unit ID>
+New availability/status:
+    Busy
+
+To make it available again, run option 13 another time and enter:
+    Available
+
+Use the exact availability values accepted by your program.
+
+
+C. HOSPITAL MANAGEMENT
+======================
+
+OPTION 14 - ADD A HOSPITAL
+--------------------------
+Menu choice:
+    14
+
+Use this previously prepared sample hospital information when the matching
+fields are requested:
+
+Hospital name:          PGIMER Chandigarh
+Location:               Sector 12, Chandigarh
+Contact number:         01722756000
+Available beds/capacity: 50
+ICU beds (if prompted): 15
+Emergency facility:     Yes
+Status (if prompted):   Available
+Hospital type (if prompted): Multi-Speciality
+Facilities (if prompted): ICU, Emergency, Trauma Care, Ambulance
+
+If the program asks only for name, location, capacity and facilities, enter
+only those fields. If it asks for an ID, use the value generated by the
+application unless it explicitly requires manual entry.
+
+OPTION 15 - LIST HOSPITALS
+--------------------------
+Menu choice:
+    15
+No extra input should normally be needed.
+Expected action: displays hospitals stored in the database.
+
+OPTION 16 - SEARCH HOSPITAL BY NAME
+-----------------------------------
+Menu choice:
+    16
+Hospital name:
+    PGIMER Chandigarh
+
+OPTION 17 - RECOMMEND A HOSPITAL
+--------------------------------
+Menu choice:
+    17
+
+The exact recommendation prompts/criteria were not visible in the available
+screenshots. If it asks for an emergency type, use:
+    Medical
+
+If it asks for a location, use:
+    Sector 12, Chandigarh
+
+If it asks for required beds/capacity, use:
+    1
+
+If it asks for ICU requirement, use:
+    Yes
+
+Only enter the fields actually requested by the console. The PGIMER sample
+above is the hospital record to use for this test.
+
+
+D. EXIT
+=======
+
+OPTION 20 - EXIT THE APPLICATION
+--------------------------------
+Menu choice:
+    20
+
+Expected result:
+    Goodbye!
+
+
+SUGGESTED VIVA DEMONSTRATION ORDER
+==================================
+To avoid searching for IDs that have not been created yet, use this order:
+
+1. Option 1 - Register the first demo emergency.
+2. Option 2 - Display emergencies and note the generated emergency ID.
+3. Option 3 - Search using that ID.
+4. Option 4 - Search by type: Medical.
+5. Option 5 - Update details using that ID.
+6. Option 6 - Update status using that ID.
+7. Option 8 - Filter priority range: 1 to 3.
+8. Option 9 - Display critical emergencies first.
+9. Option 10 - Add Ambulance-101; note its generated unit ID.
+10. Option 11 - List units and note the unit ID.
+11. Option 12 - Assign the emergency to the available unit using the two IDs.
+12. Option 13 - Change the unit availability to Busy, then Available.
+13. Option 14 - Add PGIMER Chandigarh.
+14. Option 15 - List hospitals.
+15. Option 16 - Search for PGIMER Chandigarh.
+16. Option 17 - Run the hospital recommendation using the prompts shown.
+17. Option 7 - Delete only the extra demo emergency if the teacher asks.
+18. Option 18 - Exit.
+
+FINAL REMINDER
+==============
+The menu numbers and broad option names above are from the previously
+documented SOSync menu. The exact prompts for several fields, especially
+ResponseUnit and hospital recommendation, were not available in the
+screenshots. Therefore, this sheet gives safe sample values but does not
+claim that every prompt or field order exactly matches your current code.
+Follow the actual terminal prompt and enter the matching sample value.
