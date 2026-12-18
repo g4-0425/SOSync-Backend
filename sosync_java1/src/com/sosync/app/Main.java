@@ -7,7 +7,7 @@ import com.sosync.exception.EmergencyNotFoundException;
 import com.sosync.model.Emergency;
 import com.sosync.model.ResponseUnit;
 import com.sosync.model.Hospital;
-import com.sosync.util.CSVUtil;
+// import com.sosync.util.CSVUtil;
 import com.sosync.thread.EmergencyNotifier;
 
 import com.sosync.util.ConsoleUtil;
@@ -142,8 +142,8 @@ public class Main {
             case 15 -> listHospitals();
             case 16 -> searchHospitalsByName();
             case 17 -> recommendHospital();
-            case 18 -> exportToCSV();
-            case 19 -> importFromCSV();
+            // case 18 -> exportToCSV();
+            // case 19 -> importFromCSV();
             case 20 -> { return false; }
             default -> System.out.println("Invalid choice. Please try again.");
         }
@@ -324,23 +324,23 @@ public class Main {
     }
 
     // ------------------- CSV import / export -------------------
-    private static void exportToCSV() throws SQLException, IOException {
-        String path = readLine("File path to export (e.g., emergencies.csv): ");
-        List<Emergency> list = emergencyDAO.getAllEmergencies();
-        CSVUtil.exportEmergencies(list, path);
-        System.out.println("Exported " + list.size() + " records.");
-    }
+    // private static void exportToCSV() throws SQLException, IOException {
+    //     String path = readLine("File path to export (e.g., emergencies.csv): ");
+    //     List<Emergency> list = emergencyDAO.getAllEmergencies();
+    //     CSVUtil.exportEmergencies(list, path);
+    //     System.out.println("Exported " + list.size() + " records.");
+    // }
 
-    private static void importFromCSV() throws IOException, SQLException {
-        String path = readLine("File path to import: ");
-        List<Emergency> list = CSVUtil.importEmergencies(path);
-        for (Emergency e : list) {
-            // IDs from CSV may clash – we let the DB assign a fresh one.
-            e.setId(0);
-            emergencyDAO.addEmergency(e);
-        }
-        System.out.println("Imported " + list.size() + " emergencies.");
-    }
+    // private static void importFromCSV() throws IOException, SQLException {
+    //     String path = readLine("File path to import: ");
+    //     List<Emergency> list = CSVUtil.importEmergencies(path);
+    //     for (Emergency e : list) {
+    //         // IDs from CSV may clash – we let the DB assign a fresh one.
+    //         e.setId(0);
+    //         emergencyDAO.addEmergency(e);
+    //     }
+    //     System.out.println("Imported " + list.size() + " emergencies.");
+    // }
 
     // ------------------- Helper utilities -------------------
     private static int readInt(String prompt) {
