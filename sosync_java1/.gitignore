@@ -6,4 +6,6 @@ out/
 target/
 ex.txt
 sos.bat
-emergencies_test.csv
+
+# Ignore CSV files
+*.csv
