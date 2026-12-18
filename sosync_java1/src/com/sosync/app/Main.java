@@ -114,9 +114,7 @@ public class Main {
         ConsoleUtil.printColored("15. List all hospitals\n", ConsoleUtil.CYAN);
         ConsoleUtil.printColored("16. Search hospitals by name\n", ConsoleUtil.CYAN);
         ConsoleUtil.printColored("17. Recommend a hospital for an emergency type\n", ConsoleUtil.CYAN);
-        ConsoleUtil.printColored("18. Export emergencies to CSV\n", ConsoleUtil.CYAN);
-        ConsoleUtil.printColored("19. Import emergencies from CSV\n", ConsoleUtil.CYAN);
-        ConsoleUtil.printColored("20. Exit\n", ConsoleUtil.CYAN);
+        ConsoleUtil.printColored("18. Exit\n", ConsoleUtil.CYAN);
         ConsoleUtil.printColored("+-------------------------------------------------+\n", ConsoleUtil.BRIGHT_YELLOW);
     }
 
@@ -140,9 +138,7 @@ public class Main {
             case 15 -> listHospitals();
             case 16 -> searchHospitalsByName();
             case 17 -> recommendHospital();
-            // case 18 -> exportToCSV();
-            // case 19 -> importFromCSV();
-            case 20 -> { return false; }
+            case 18 -> { return false; }
             default -> System.out.println("Invalid choice. Please try again.");
         }
         return true;
@@ -210,18 +206,7 @@ public class Main {
     }
 
 
-// private static void updateEmergencyStatus() throws SQLException {
-//     int id = readInt("Enter Emergency ID: ");
 
-//     try {
-//         emergencyDAO.resolveEmergencyWithFailure(id);
-//         System.out.println("Unexpected: Transaction completed.");
-//     } catch (EmergencyNotFoundException e) {
-//         System.err.println("Error: " + e.getMessage());
-//     } catch (SQLException e) {
-//         System.out.println("Rollback test: " + e.getMessage());
-//     }
-// }
 
 
 
